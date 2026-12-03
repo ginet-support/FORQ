@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FORQ: A Deterministic Quantum Offloading Framework for Fortran HPC Systems</title>
+  <meta name="author" content="Noam Kloos">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      margin: 2cm;
+      max-width: 21cm;
+    }
+    h1, h2, h3 {
+      text-align: left;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.6em;
+      margin-bottom: 0.2em;
+    }
+    .author {
+      text-align: center;
+      margin-bottom: 1.5em;
+    }
+    .abstract-title {
+      font-weight: bold;
+      margin-top: 1em;
+    }
+    .section {
+      margin-top: 1.5em;
+    }
+    ul, ol {
+      margin-left: 1.5em;
+    }
+    code {
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+
+<h1>FORQ: A Deterministic Quantum Offloading Framework for Fortran HPC Systems</h1>
+
+<div class="author">
+  <p><strong>Author:</strong> Noam Kloos<br>
+  <strong>Email:</strong> <a href="mailto:noam@noam.nl">noam@noam.nl</a></p>
+</div>
+
+<p class="abstract-title">Abstract</p>
+<p>
+FORQ is a deterministic quantum offloading framework designed for Fortran programmers who wish to leverage quantum computing without requiring knowledge of quantum programming languages such as QASM or Qizbit. The system introduces Qlean, a deterministic filtering mechanism that activates quantum functionality only when it provides objective computational benefit. FORQ integrates classical HPC workloads with asynchronous quantum execution using SQL-based synchronization, enabling fire-and-forget quantum dispatching while maintaining full determinism in the Fortran control flow. This paper presents the architecture, execution model, and rationale behind FORQ within modern HPC environments.
+</p>
+
+<div class="section">
+  <h2>1. Introduction</h2>
+  <p>
+    Quantum computing offers significant advantages for specific classes of problems, particularly in numerical simulation,
+    optimization, and probabilistic modeling. Fortran remains dominant in high-performance computing (HPC), making it a
+    natural candidate for quantum acceleration. However, quantum programming languages introduce complexity that is
+    unnecessary for most Fortran developers.
+  </p>
+  <p>
+    FORQ addresses this gap by providing a deterministic, filter-driven quantum offloading layer that integrates seamlessly
+    with existing Fortran codebases. The system ensures that quantum resources are used only when beneficial, while
+    classical workloads remain within the Fortran execution environment.
+  </p>
+</div>
+
+<div class="section">
+  <h2>2. System Overview</h2>
+  <p>FORQ consists of four primary subsystems:</p>
+  <ol>
+    <li><strong>FORQ Core:</strong> Manages fire-and-forget quantum dispatching, asynchronous rendezvous handling, and SQL-based result synchronization.</li>
+    <li><strong>Qlean Filter Engine:</strong> Determines whether a given Fortran workload is suitable for quantum acceleration using deterministic profiling and SQL-based code analysis.</li>
+    <li><strong>Quantum Execution Layer:</strong> Generates QASM elements, compiles them via Qizbit, and dispatches them to quantum backends in batch or real-time mode.</li>
+    <li><strong>Fortran Integration Layer:</strong> Provides APIs for dispatching quantum tasks, retrieving results, and triggering follow-up modules based on SQL events.</li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>3. Deterministic Filtering with Qlean</h2>
+  <p>Qlean is responsible for deciding whether quantum execution is appropriate. It performs:</p>
+  <ul>
+    <li>Profiling of Fortran modules using SQL tables.</li>
+    <li>Comparison of classical and quantum suitability profiles.</li>
+    <li>Deterministic selection of quantum or classical execution paths.</li>
+    <li>Generation of QASM elements when quantum execution is selected.</li>
+  </ul>
+  <p>
+    Qlean never uses heuristics or probabilistic decision-making. Its filtering logic is fully deterministic, ensuring
+    reproducibility across HPC environments.
+  </p>
+</div>
+
+<div class="section">
+  <h2>4. Asynchronous Quantum Execution</h2>
+  <p>Quantum operations often incur latency or operate in batch mode. FORQ therefore adopts an asynchronous execution model:</p>
+  <ol>
+    <li>Fortran dispatches a quantum task via FORQ.</li>
+    <li>FORQ immediately returns control to the Fortran program.</li>
+    <li>The quantum backend processes the task asynchronously.</li>
+    <li>Results are written to SQL tables.</li>
+    <li>SQL triggers notify FORQ that results are available.</li>
+    <li>Follow-up Fortran modules retrieve the results and continue execution.</li>
+  </ol>
+  <p>
+    This model eliminates rendezvous waiting and ensures that Fortran programs remain responsive and deterministic.
+  </p>
+</div>
+
+<div class="section">
+  <h2>5. Fire-and-Forget Execution Model</h2>
+  <p>
+    The fire-and-forget model allows Fortran programs to continue execution without blocking on quantum results. This is
+    essential for HPC workloads where parallelism and throughput are critical.
+  </p>
+  <p>FORQ guarantees:</p>
+  <ul>
+    <li>No blocking calls.</li>
+    <li>Deterministic state transitions.</li>
+    <li>Event-driven result retrieval.</li>
+    <li>Full compatibility with batch-mode quantum hardware.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>6. SQL Synchronization Layer</h2>
+  <p>SQL serves as the backbone for synchronization between classical and quantum execution. It provides:</p>
+  <ul>
+    <li>Status tracking of quantum tasks.</li>
+    <li>Storage of quantum results.</li>
+    <li>Profiling data for Qlean.</li>
+    <li>Trigger mechanisms for follow-up Fortran modules.</li>
+  </ul>
+  <p>
+    This design ensures that FORQ remains backend-agnostic and scalable across distributed HPC environments.
+  </p>
+</div>
+
+<div class="section">
+  <h2>7. Conclusion</h2>
+  <p>
+    FORQ provides a deterministic, practical, and scalable approach to integrating quantum computing into Fortran-based
+    HPC systems. By abstracting quantum complexity and introducing Qlean as a deterministic filter, FORQ empowers Fortran
+    developers to benefit from quantum acceleration without requiring specialized knowledge of quantum programming
+    languages.
+  </p>
+  <p>
+    The fire-and-forget execution model and SQL-based synchronization ensure that quantum operations integrate seamlessly
+    with classical workflows, making FORQ a robust foundation for future HPC-quantum hybrid architectures.
+  </p>
+</div>
+
+</body>
+</html>

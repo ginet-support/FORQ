@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Verwijdering van Q# uit het FORQ-ecosysteem</title>
+  <meta name="author" content="Noam Kloos">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+    h1 {
+      margin-bottom: 0.2rem;
+    }
+    .meta {
+      color: #555;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Verwijdering van Q# uit het FORQ-ecosysteem</h1>
+<p class="meta">
+  Auteur: Noam Kloos &mdash; <a href="mailto:noam@noam.nl">noam@noam.nl</a><br>
+  Datum: 11 juli 2026
+</p>
+
+<h2>1. Inleiding</h2>
+<p>
+Dit document beschrijft waarom Q# definitief uit het FORQ‑ecosysteem is
+verwijderd en is vervangen door een combinatie van OpenQASM en Qizbit, in
+samenhang met PostgreSQL en een HPC‑toolchain gebaseerd op Fortran en C.
+De nadruk ligt op technische, architecturale en licentiegebonden beperkingen
+van Q#, en op de voordelen van de gekozen alternatieven binnen een
+open‑source context.
+</p>
+
+<h2>2. Status van Q# en de moderne QDK</h2>
+<p>
+Q# is geëvolueerd van een lokaal installeerbare taal en runtime naar een
+cloud‑gecentreerde component binnen de moderne Quantum Development Kit (QDK).
+De klassieke QDK en bijbehorende researchbibliotheken zijn gedeprcieerd en
+ondergebracht in een archief, terwijl nieuwe ontwikkeling expliciet wordt
+gestuurd richting Azure Quantum.
+</p>
+<p>
+In de praktijk betekent dit dat de moderne QDK:
+</p>
+<ul>
+  <li>Q# nauw koppelt aan Azure Quantum‑diensten;</li>
+  <li>geen zelfstandige, productiegeschikte lokale runtime biedt;</li>
+  <li>niet ontworpen is als open, vendor‑neutraal platform;</li>
+  <li>onder licentievoorwaarden valt die gebruik buiten Azure beperken.</li>
+</ul>
+
+<h2>3. Beperkingen van Q# voor FORQ</h2>
+<p>
+Voor FORQ zijn de volgende beperkingen van Q# doorslaggevend geweest:
+</p>
+<ul>
+  <li><strong>Geen lokale server op Linux:</strong> er bestaat geen ondersteunde
+      manier om een Q#‑runtime of server zelfstandig op Linux te draaien;</li>
+  <li><strong>Cloud‑afhankelijkheid:</strong> uitvoering en resource‑estimatie
+      verlopen primair via Azure Quantum;</li>
+  <li><strong>Licentie‑ en distributiebeperkingen:</strong> klassieke QDK‑onderdelen
+      zijn gedeprcieerd en niet commercieel inzetbaar;</li>
+  <li><strong>Integratiebeperkingen:</strong> er is geen stabiele C‑ABI voor
+      integratie met Ada of Fortran, en geen natuurlijke koppeling met PostgreSQL.</li>
+</ul>
+
+<h2>4. Overstap naar OpenQASM en Qizbit</h2>
+<p>
+Om deze beperkingen te omzeilen, is FORQ overgestapt op een combinatie van
+OpenQASM en Qizbit als quantum‑IR en transportlaag.
+</p>
+
+<h3>4.1 OpenQASM</h3>
+<p>
+OpenQASM is een open, breed ondersteunde beschrijvingstaal voor quantumcircuits.
+Binnen FORQ fungeert OpenQASM als:
+</p>
+<ul>
+  <li>uitwisselingsformaat tussen verschillende quantumbackends;</li>
+  <li>basis voor interoperabiliteit met externe simulators en hardware;</li>
+  <li>vendor‑neutrale laag zonder lock‑in.</li>
+</ul>
+
+<h3>4.2 Qizbit</h3>
+<p>
+Qizbit is een interne, domeinspecifieke quantum‑IR die:
+</p>
+<ul>
+  <li>volledig onder controle van het FORQ‑ecosysteem valt;</li>
+  <li>direct integreert met Ada‑analyse en Fortran‑HPC‑routines;</li>
+  <li>eenvoudig te serialiseren is naar PostgreSQL voor opslag en besluitvorming;</li>
+  <li>geen afhankelijkheid heeft van gesloten cloud‑diensten.</li>
+</ul>
+
+<h2>5. PostgreSQL in plaats van Microsoft SQL Server</h2>
+<p>
+FORQ gebruikt PostgreSQL als centrale database‑ en besluitvormingslaag.
+De keuze tegen Microsoft SQL Server is gebaseerd op:
+</p>
+<ul>
+  <li><strong>Open‑source karakter:</strong> PostgreSQL is vrij beschikbaar en
+      breed ondersteund;</li>
+  <li><strong>C‑ABI:</strong> PostgreSQL biedt een stabiele C‑interface, waardoor
+      integratie met Ada en Fortran via ISO_C_BINDING mogelijk is;</li>
+  <li><strong>Linux‑native:</strong> PostgreSQL draait direct en efficiënt op Linux;</li>
+  <li><strong>HPC‑geschiktheid:</strong> ideaal voor analyse‑artefacten,
+      runtime‑profielen en quantumresultaten.</li>
+</ul>
+
+<h2>6. HPC‑toolchain op Linux en Windows</h2>
+<p>
+FORQ hanteert een dual‑platformstrategie met een consistente HPC‑toolchain.
+</p>
+
+<h3>6.1 Windows</h3>
+<ul>
+  <li>IFX voor Fortran;</li>
+  <li>ICX voor C;</li>
+  <li>ML64 voor assembler;</li>
+  <li>PowerShell voor build‑automatisering.</li>
+</ul>
+
+<h3>6.2 Linux</h3>
+<ul>
+  <li>ICX voor C;</li>
+  <li>IFX (optioneel) voor Fortran;</li>
+  <li>NASM/YASM voor assembler;</li>
+  <li>GNAT voor Ada;</li>
+  <li>PostgreSQL voor besluitvorming;</li>
+  <li>Qizbit en OpenQASM voor quantumtransport.</li>
+</ul>
+
+<h2>7. Conclusie</h2>
+<p>
+Q# is uit FORQ verwijderd vanwege cloud‑afhankelijkheid, licentie‑ en
+distributiebeperkingen, het ontbreken van Linux‑native uitvoering en beperkte
+integratiemogelijkheden met Ada, Fortran en PostgreSQL. De overstap naar
+OpenQASM en Qizbit, gecombineerd met een HPC‑toolchain op basis van Intel
+Fortran en C en PostgreSQL als centrale database, resulteert in een
+transparant, flexibel en open ecosysteem dat beter aansluit op de doelen van
+FORQ.
+</p>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>QASM en SQL-IR binnen het FORQ-Ecosysteem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <article>
+    <header>
+      <h1>QASM en SQL-IR binnen het FORQ-Ecosysteem</h1>
+      <p><strong>Auteur:</strong> Noam Kloos</p>
+    </header>
+
+    <section>
+      <h2>Samenvatting</h2>
+      <p>
+        Dit document beschrijft de rol van <strong>QASM</strong> en
+        <strong>SQL-gebaseerde IR</strong binnen het FORQ-ecosysteem. SQL fungeert
+        als centrale state-machine en opslaglaag voor IR, terwijl QASM de
+        quantum-specifieke intermediate representation vormt. Samen zorgen zij
+        voor een uniforme, data-gedreven workflow voor zowel klassieke als
+        quantum-computationele paden.
+      </p>
+    </section>
+
+    <section>
+      <h2>SQL als IR-opslag en orkestratie</h2>
+      <p>
+        Binnen FORQ wordt <strong>SQL</strong gebruikt als centrale laag voor:
+      </p>
+      <ul>
+        <li>het opslaan van IR-structuren voor computationele blokken;</li>
+        <li>het beheren van workflow-status en afhankelijkheden;</li>
+        <li>het registreren van transformaties van broncode naar IR;</li>
+        <li>het aansturen van embedded clients en backends via opdrachten.</li>
+      </ul>
+      <p>
+        Door IR in SQL op te slaan, blijft de volledige workflow transparant,
+        reproduceerbaar en auditbaar. Elke transformatie en elke uitvoerbare
+        eenheid kan worden herleid tot een consistente IR-representatie.
+      </p>
+    </section>
+
+    <section>
+      <h2>QASM als Quantum-IR</h2>
+      <p>
+        <strong>QASM</strong (Quantum Assembly) fungeert als de
+        quantum-specifieke IR binnen FORQ. QASM beschrijft quantum-circuits in
+        termen van gates, qubits en metingen. Binnen het ecosysteem wordt QASM
+        gebruikt om:
+      </p>
+      <ul>
+        <li>klassieke IR-structuren te vertalen naar quantum-executieplannen;</li>
+        <li>compatibiliteit met externe quantum-frameworks zoals Qiskit te waarborgen;</li>
+        <li>een duidelijke scheiding te behouden tussen klassieke en quantum-logica;</li>
+        <li>quantum-workflows formeel te beschrijven voordat ze worden uitgevoerd.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Relatie tussen SQL-IR en QASM</h2>
+      <p>
+        De relatie tussen SQL-IR en QASM is gelaagd:
+      </p>
+      <ul>
+        <li>SQL-IR beschrijft computationele blokken op een abstract niveau;</li>
+        <li>voor quantum-geschikte blokken wordt een QASM-representatie gegenereerd;</li>
+        <li>de mapping van SQL-IR naar QASM is expliciet en traceerbaar;</li>
+        <li>validatie (bijvoorbeeld via Ada/SPARK) vindt plaats op beide niveaus.</li>
+      </ul>
+      <p>
+        Hierdoor kan FORQ zowel klassieke als quantum-paden binnen één
+        data-gedreven architectuur beheren, zonder dat de IR-laag afhankelijk
+        wordt van een specifieke vendor of runtime.
+      </p>
+    </section>
+
+    <section>
+      <h2>Workflow binnen FORQ</h2>
+      <p>
+        Een typische workflow binnen FORQ verloopt als volgt:
+      </p>
+      <ol>
+        <li>Broncode (bijvoorbeeld Fortran) wordt geanalyseerd en omgezet naar SQL-IR.</li>
+        <li>SQL-IR wordt opgeslagen, geverifieerd en georkestreerd via de centrale database.</li>
+        <li>Voor quantum-geschikte delen wordt QASM gegenereerd uit de IR.</li>
+        <li>QASM wordt aangeboden aan een quantum-backend (zoals Qiskit) voor uitvoering.</li>
+        <li>Resultaten worden teruggekoppeld naar SQL, zodat de workflow compleet blijft.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Conclusie</h2>
+      <p>
+        QASM en SQL-IR vormen samen de kern van de representatielaag binnen het
+        FORQ-ecosysteem. SQL biedt een robuuste, transparante en
+        data-gedreven IR-opslag, terwijl QASM de brug vormt naar
+        quantum-executie. Deze combinatie maakt het mogelijk om klassieke en
+        quantum-computationele workflows binnen één consistente architectuur te
+        beheren.
+      </p>
+    </section>
+
+  </article>
+<footer>
+<a href="why_not_microsoft.html">Why not using Q#</a><a
+href="waarom_geen_microsoft.html">  Waarom geen Q#</a>
+</footer>
+</body>
+</html>

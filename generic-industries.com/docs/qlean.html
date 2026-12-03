@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>QLEAN: Quantum Lean Computing in FORQ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <h1>QLEAN: Quantum Lean Computing in FORQ</h1>
+  <h2>Overzicht</h2>
+  <p>
+    QLEAN (Quantum Lean Computing) is het principe waarbij quantumcomputing uitsluitend wordt
+    ingezet voor die onderdelen van een programma die aantoonbaar voordeel opleveren. FORQ past
+    dit principe toe door alleen die segmenten van Fortran-broncode te vertalen naar quantumcircuits
+    die geschikt zijn voor NISQ-hardware en tijdswinst genereren.
+  </p>
+
+  <h2>Concept</h2>
+  <p>
+    QLEAN staat voor een minimalistische benadering van quantumcomputing. In plaats van volledige
+    programma's naar quantumhardware te verplaatsen, selecteert FORQ alleen de meest geschikte
+    berekeningen. Dit voorkomt onnodige complexiteit en benut quantumcapaciteit efficiënt.
+  </p>
+
+  <h2>Motivatie</h2>
+  <p>Quantumcomputers zijn beperkt door:</p>
+  <ul>
+    <li>ruis en decoherentie;</li>
+    <li>beperkte qubit-aantallen;</li>
+    <li>circuitdieptebeperkingen;</li>
+    <li>hoge foutpercentages.</li>
+  </ul>
+  <p>
+    Daarom is het inefficiënt om volledige programma's quantum-uit te voeren. QLEAN richt zich op
+    gerichte versnelling.
+  </p>
+
+  <h2>Selectie van Quantum-Geschikte Code</h2>
+  <p>FORQ bepaalt welke delen van een Fortran-programma quantum-geschikt zijn op basis van:</p>
+  <ul>
+    <li>lineaire algebra-structuren;</li>
+    <li>variational parameters;</li>
+    <li>paralleliseerbare numerieke kernels;</li>
+    <li>algoritmen met potentiële quantumversnelling.</li>
+  </ul>
+  <p>Alle overige code blijft klassiek uitgevoerd.</p>
+
+  <h2>Lean Quantum Uitvoering</h2>
+  <p>Het QLEAN-principe houdt in dat quantumcircuits:</p>
+  <ul>
+    <li>klein blijven;</li>
+    <li>lage diepte hebben;</li>
+    <li>fouttolerant zijn;</li>
+    <li>alleen worden ingezet wanneer de klassieke uitvoering suboptimaal is.</li>
+  </ul>
+
+  <h2>Voordelen</h2>
+  <p>QLEAN biedt:</p>
+  <ul>
+    <li>efficiënte inzet van quantumhardware;</li>
+    <li>lagere foutkans door korte circuits;</li>
+    <li>voorspelbare prestaties;</li>
+    <li>directe integratie met klassieke HPC-systemen.</li>
+  </ul>
+
+  <h2>Rol van FORQ</h2>
+  <p>FORQ implementeert QLEAN door:</p>
+  <ul>
+    <li>deterministische analyse van Fortran-code;</li>
+    <li>formele selectie van quantumgeschikte onderdelen;</li>
+    <li>vertaling naar compacte quantumcircuits;</li>
+    <li>integratie met klassieke runtime voor hybride uitvoering.</li>
+  </ul>
+
+  <h2>Conclusie</h2>
+  <p>
+    QLEAN maakt quantumcomputing praktisch en efficiënt. FORQ gebruikt dit principe om alleen die
+    berekeningen naar quantumhardware te verplaatsen die daadwerkelijk voordeel opleveren. Hierdoor
+    ontstaat een lean, stabiel en toekomstbestendig ecosysteem.
+  </p>
+</body>
+</html>

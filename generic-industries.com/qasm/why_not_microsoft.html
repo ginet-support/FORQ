@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Removal of Q# from the FORQ Ecosystem</title>
+  <meta name="author" content="Noam Kloos">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: 600;
+    }
+    h1 {
+      margin-bottom: 0.2rem;
+    }
+    .meta {
+      color: #555;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Removal of Q# from the FORQ Ecosystem</h1>
+<p class="meta">
+  Author: Noam Kloos &mdash; <a href="mailto:noam@noam.nl">noam@noam.nl</a><br>
+  Date: 11 July 2026
+</p>
+
+<h2>1. Introduction</h2>
+<p>
+This document explains why Q# has been permanently removed from the FORQ
+ecosystem and replaced by a combination of OpenQASM and Qizbit, in
+conjunction with PostgreSQL and an HPC toolchain based on Fortran and C.
+The focus is on technical, architectural and licensing constraints of Q#,
+and on the advantages of the chosen alternatives in an open-source setting.
+</p>
+
+<h2>2. Status of Q# and the modern QDK</h2>
+<p>
+Q# has evolved from a locally installable language and runtime into a
+cloud-centered component within the modern Quantum Development Kit (QDK).
+The classic QDK and its research libraries have been deprecated and moved
+to archival status, while new development is explicitly directed toward the
+modern QDK and Azure Quantum.
+</p>
+<p>
+In practice, the modern QDK:
+</p>
+<ul>
+  <li>ties Q# closely to Azure Quantum services;</li>
+  <li>does not provide a standalone, production-grade local runtime;</li>
+  <li>is not designed as an open, vendor-neutral infrastructure;</li>
+  <li>operates under licensing conditions that constrain commercial use
+      outside Azure.</li>
+</ul>
+<p>
+As a result, Q# is not suitable as a core component in an open, Linux-based
+ecosystem such as FORQ.
+</p>
+
+<h2>3. Limitations of Q# for FORQ</h2>
+<p>
+For FORQ, the following limitations of Q# are decisive:
+</p>
+<ul>
+  <li><strong>No local server on Linux:</strong> there is no supported way
+      to run a Q# server or runtime independently on Linux;</li>
+  <li><strong>Cloud dependency:</strong> execution and resource estimation
+      are primarily positioned via Azure Quantum;</li>
+  <li><strong>Licensing and distribution constraints:</strong> classic QDK
+      components are deprecated and subject to non-commercial licensing;</li>
+  <li><strong>Integration limitations:</strong> there is no stable C ABI for
+      direct integration with Ada or Fortran, and no natural coupling to
+      PostgreSQL as a central decision layer.</li>
+</ul>
+<p>
+These properties conflict with FORQ’s design goals: openness, portability,
+Linux-native execution and direct integration with existing HPC languages
+and databases.
+</p>
+
+<h2>4. Migration to OpenQASM and Qizbit</h2>
+<p>
+To bypass the limitations of Q#, FORQ has migrated to a combination of
+OpenQASM and Qizbit as quantum IR and transport layer.
+</p>
+
+<h3>4.1 OpenQASM</h3>
+<p>
+OpenQASM is an open, widely supported description language for quantum
+circuits, used by multiple quantum platforms and tooling stacks. Within
+FORQ, OpenQASM serves as:
+</p>
+<ul>
+  <li>an exchange format between different quantum backends;</li>
+  <li>a basis for interoperability with external simulators and hardware;</li>
+  <li>a neutral layer without vendor lock-in.</li>
+</ul>
+
+<h3>4.2 Qizbit</h3>
+<p>
+Qizbit is an internal, domain-specific quantum IR that:
+</p>
+<ul>
+  <li>is fully under control of the FORQ ecosystem;</li>
+  <li>integrates directly with Ada analysis and Fortran HPC routines;</li>
+  <li>is easy to serialize into PostgreSQL for storage and decision-making;</li>
+  <li>has no dependency on closed cloud services.</li>
+</ul>
+<p>
+Qizbit enables modelling, scheduling and evaluation of quantum jobs without
+constraints imposed by external licenses or infrastructure.
+</p>
+
+<h2>5. PostgreSQL instead of Microsoft SQL Server</h2>
+<p>
+FORQ uses PostgreSQL as its central database and decision layer. The choice
+against Microsoft SQL Server is based on:
+</p>
+<ul>
+  <li><strong>Open-source nature:</strong> PostgreSQL is freely available
+      and widely supported;</li>
+  <li><strong>C ABI:</strong> PostgreSQL provides a stable C interface,
+      enabling integration with Ada and Fortran via ISO_C_BINDING;</li>
+  <li><strong>Linux-native:</strong> PostgreSQL runs directly and efficiently
+      on Linux, without extra layers;</li>
+  <li><strong>HPC suitability:</strong> the database is well suited for
+      storing analysis artefacts, runtime profiles and quantum results.</li>
+</ul>
+<p>
+Microsoft SQL Server lacks a comparable C ABI and fits poorly into an
+Ada/Fortran-oriented HPC environment.
+</p>
+
+<h2>6. HPC toolchain on Linux and Windows</h2>
+<p>
+FORQ adopts a dual-platform strategy with a consistent HPC toolchain.
+</p>
+
+<h3>6.1 Windows</h3>
+<p>
+On Windows, FORQ is developed and prototyped with:
+</p>
+<ul>
+  <li>IFX for Fortran;</li>
+  <li>ICX for C;</li>
+  <li>ML64 for assembler;</li>
+  <li>PowerShell for build automation.</li>
+</ul>
+
+<h3>6.2 Linux</h3>
+<p>
+On Linux, the production and distribution layer runs with:
+</p>
+<ul>
+  <li>ICX for C;</li>
+  <li>IFX (optional) for Fortran;</li>
+  <li>NASM/YASM for assembler;</li>
+  <li>GNAT for Ada;</li>
+  <li>PostgreSQL for decision-making;</li>
+  <li>Qizbit and OpenQASM for quantum transport.</li>
+</ul>
+<p>
+This combination yields a transparent, flexible and open system that
+supports both classical HPC and quantum extensions.
+</p>
+
+<h2>7. Conclusion</h2>
+<p>
+Q# has been removed from FORQ due to its cloud dependency, licensing and
+distribution constraints, lack of Linux-native execution and limited
+integration capabilities with Ada, Fortran and PostgreSQL. The migration to
+OpenQASM and Qizbit, combined with an HPC toolchain based on Intel Fortran
+and C and PostgreSQL as central database, results in a transparent, flexible
+and open ecosystem that better aligns with the goals of FORQ.
+</p>
+
+</body>
+</html>

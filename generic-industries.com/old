@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Het Verdwijnen van Oude Software</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Een document over het verdwijnen van oude software, de oorzaken, gevolgen en de rol van preservatiecommunities.">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #FAFAFA;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      color: #333;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    figure {
+      margin: 20px 0;
+      padding: 10px;
+      background-color: #EEE;
+      text-align: center;
+      font-style: italic;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Het Verdwijnen van Oude Software: Een Document</h1>
+
+  <h2>Het Verdwijnen van Oude Software</h2>
+
+  <h3>Inleiding</h3>
+  <p>
+    In de moderne digitale wereld gaat er steeds meer software verloren. Niet door technische
+    beperkingen, maar door commerciële keuzes. Oude versies worden verwijderd, licenties
+    verlopen en bedrijven richten zich uitsluitend op het verkopen van nieuwe producten. Hierdoor
+    verdwijnt digitale geschiedenis in hoog tempo.
+  </p>
+
+  <h3>Waarom Software Verdwijnt</h3>
+  <ul>
+    <li>Commerciële focus op nieuwe versies: Bedrijven willen alleen de nieuwste producten verkopen en ondersteunen.</li>
+    <li>Actieve verwijdering van oude versies: Oude software wordt uit winkels gehaald, zelfs als er nog vraag naar is.</li>
+    <li>Licentieproblemen: Verlopen licenties worden niet vernieuwd, waardoor software niet meer legaal verspreid mag worden.</li>
+    <li>DRM en platform-lock-in: Digitale rechtenbeheer en gesloten platforms maken oude software onbruikbaar.</li>
+    <li>Verdwijnende websites: Downloadsites en archieven verdwijnen, waardoor bestanden verloren gaan.</li>
+    <li>Geen legale ruimte voor abandonware: Zelfs als software niet meer verkocht wordt, blijft het juridisch beschermd.</li>
+  </ul>
+
+  <h3>Gevolgen</h3>
+  <p>
+    Het resultaat is dat digitale geschiedenis sneller verdwijnt dan ooit. Waar fysieke media
+    decennia meegaan, kan digitale software binnen enkele jaren verdwijnen. Dit leidt tot:
+  </p>
+  <ul>
+    <li>Verlies van cultureel erfgoed</li>
+    <li>Onbruikbare legale kopieën door activatieproblemen</li>
+    <li>Onherstelbare gaten in de geschiedenis van softwareontwikkeling</li>
+  </ul>
+
+  <h3>Wie Probeert Software te Bewaren</h3>
+  <p>Gelukkig zijn er organisaties en communities die zich inzetten voor het behoud van oude software:</p>
+  <ul>
+    <li>Internet Archive</li>
+    <li>ScummVM</li>
+    <li>MAME</li>
+    <li>Software Preservation Society</li>
+    <li>Retrocomputing communities</li>
+    <li>Hobby-porters zoals Gary Thompson</li>
+  </ul>
+
+  <p>
+    Zonder deze groepen zou een groot deel van de software uit de jaren '70, '80 en '90 al volledig
+    verdwenen zijn.
+  </p>
+
+  <h3>De Ironie</h3>
+  <p>
+    De industrie verbiedt het bewaren van oude software, maar bewaart het zelf ook niet. Hierdoor
+    dreigt veel digitale cultuur voorgoed verloren te gaan. Als de community het niet doet, bestaat
+    het straks nergens meer.
+  </p>
+
+  <h3>Conclusie</h3>
+  <p>
+    Het verdwijnen van oude software is een groeiend probleem dat aandacht verdient.
+    Commerciële belangen botsen met cultureel behoud, en zonder de inzet van vrijwilligers en
+    archieven zou een groot deel van onze digitale geschiedenis al verloren zijn gegaan.
+  </p>
+
+  <h3>Verdwenen Software</h3>
+  <p>
+    <a href="/adacgi/adacgi.zip">Windows Ada CGI binding 1.6</a>
+    <a href="/adacgi/adacgi.tar">Linux Ada CGI binding 1.6</a>
+  </p>  
+
+  <footer>
+    Wie bewaart heeft wat [voor de ander]
+  </footer>
+
+</body>
+</html>

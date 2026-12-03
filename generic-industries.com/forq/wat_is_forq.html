@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <title>FORQ: Fortran-to-Quantum Translator en Hybride Orkestratielaag</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Noam Kloos">
+    <meta name="description" content="Technische beschrijving van FORQ: een Fortran-to-Quantum translator en hybride orkestratielaag.">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f5f5f5;
+            color: #222;
+        }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            margin: 0.5rem 0 0.75rem;
+        }
+        ul {
+            margin: 0.25rem 0 0.75rem 1.5rem;
+        }
+        header {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+        }
+        .meta {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>FORQ: Fortran-to-Quantum Translator en Hybride Orkestratielaag</h1>
+        <p class="meta">Auteur: Noam Kloos &mdash; <a href="mailto:noam@noam.nl">noam@noam.nl</a></p>
+    </header>
+
+    <section>
+        <h2>Definitie</h2>
+        <p>
+            FORQ is een <em>Fortran-to-Quantum translator</em> en orkestratielaag die klassieke
+            HPC-routines uit Fortran automatisch kan uitbesteden aan quantumcomputers.
+            De Fortran-programmeur hoeft geen kennis te hebben van quantum computing;
+            FORQ bepaalt autonoom welke delen van de code geschikt zijn voor
+            quantum-executie en verzorgt de volledige transport- en
+            terugkoppelingsketen.
+        </p>
+    </section>
+
+    <section>
+        <h2>Architectuur</h2>
+        <p>De architectuur bestaat uit drie hoofdcomponenten:</p>
+        <ul>
+            <li>Ada-gebaseerde analyse-engine;</li>
+            <li>PostgreSQL-gestuurde besluitvormingslaag;</li>
+            <li>Transportlaag voor quantum-executie en hybride terugkoppeling.</li>
+        </ul>
+
+        <h3>Ada-analyse-engine</h3>
+        <p>
+            De analyse-engine verwerkt Fortran-broncode en bouwt een interne
+            representatie. Op basis van statische analyse, complexiteitspatronen
+            en profileringsdata worden codeblokken geclassificeerd als:
+        </p>
+        <ul>
+            <li>klassiek uit te voeren;</li>
+            <li>quantum-kandidaat;</li>
+            <li>hybride (klassiek + quantum).</li>
+        </ul>
+
+        <h3>PostgreSQL-besluitvorming</h3>
+        <p>
+            Analyse-resultaten worden opgeslagen in PostgreSQL. De database fungeert
+            als beslissingslaag voor:
+        </p>
+        <ul>
+            <li>selectie van routines voor quantumvertaling;</li>
+            <li>opslag van metadata en runtime-profielen;</li>
+            <li>beheer van hybride resultaten en statusinformatie.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Quantumvertaling en transportlaag</h2>
+        <p>
+            Geselecteerde Fortran-routines worden vertaald naar een quantum-IR
+            (bijvoorbeeld QASM of circuitrepresentaties). De transportlaag:
+        </p>
+        <ul>
+            <li>serializeert invoerdata;</li>
+            <li>verstuurt jobs naar een quantum-backend;</li>
+            <li>ontvangt meetresultaten en foutcodes;</li>
+            <li>bewakt timeouts en SLA's.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Hybride terugkoppeling</h2>
+        <p>
+            Quantumresultaten worden in PostgreSQL opgeslagen als:
+        </p>
+        <ul>
+            <li>ruwe meetdata;</li>
+            <li>geaggregeerde uitkomsten;</li>
+            <li>metadata over backend, shots en versies.</li>
+        </ul>
+        <p>
+            De oorspronkelijke Fortran-code haalt deze resultaten op via een
+            FORQ-runtime API of directe databasequeries, zodat het programma
+            transparant verder kan werken met quantumversnelde berekeningen.
+        </p>
+    </section>
+
+    <section>
+        <h2>Conclusie</h2>
+        <p>
+            FORQ biedt een volledige keten voor automatische quantumuitbesteding
+            van Fortran-HPC-routines. Door Ada-analyse, PostgreSQL-besluitvorming
+            en een gestandaardiseerde transportlaag kan een klassiek
+            Fortran-programma hybride quantumcomputing benutten zonder dat de
+            programmeur kennis hoeft te hebben van quantumtechnologie.
+        </p>
+    </section>
+</main>
+</body>
+</html>

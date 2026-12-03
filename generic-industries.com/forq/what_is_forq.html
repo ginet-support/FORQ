@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>FORQ: Fortran-to-Quantum Translator and Hybrid Orchestration Layer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Noam Kloos">
+    <meta name="description" content="Technical description of FORQ: a Fortran-to-Quantum translator and hybrid orchestration system.">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f5f5f5;
+            color: #222;
+        }
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        p {
+            margin: 0.5rem 0 0.75rem;
+        }
+        ul {
+            margin: 0.25rem 0 0.75rem 1.5rem;
+        }
+        header {
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+        }
+        .meta {
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>FORQ: Fortran-to-Quantum Translator and Hybrid Orchestration Layer</h1>
+        <p class="meta">Author: Noam Kloos — <a href="mailto:noam@noam.nl">noam@noam.nl</a></p>
+    </header>
+
+    <section>
+        <h2>Definition</h2>
+        <p>
+            FORQ is a <em>Fortran-to-Quantum translator</em> and orchestration layer
+            that automatically offloads selected HPC routines from classical
+            Fortran code to quantum hardware. The Fortran programmer does not
+            need any knowledge of quantum computing; FORQ autonomously determines
+            which parts of the program are suitable for quantum execution and
+            manages the full transport and feedback pipeline.
+        </p>
+    </section>
+
+    <section>
+        <h2>Architecture</h2>
+        <p>The architecture consists of three primary components:</p>
+        <ul>
+            <li>An Ada-based analysis engine;</li>
+            <li>A PostgreSQL-driven decision layer;</li>
+            <li>A transport layer for quantum execution and hybrid result handling.</li>
+        </ul>
+
+        <h3>Ada Analysis Engine</h3>
+        <p>
+            The analysis engine processes Fortran source code and constructs an
+            internal representation. Using static analysis, complexity patterns,
+            and profiling data, code segments are classified as:
+        </p>
+        <ul>
+            <li>classical execution;</li>
+            <li>quantum candidates;</li>
+            <li>hybrid (classical + quantum).</li>
+        </ul>
+
+        <h3>PostgreSQL Decision Layer</h3>
+        <p>
+            Analysis results are stored in PostgreSQL. The database acts as the
+            decision-making layer for:
+        </p>
+        <ul>
+            <li>selecting routines for quantum translation;</li>
+            <li>storing metadata and runtime profiles;</li>
+            <li>managing hybrid results and execution status.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Quantum Translation and Transport Layer</h2>
+        <p>
+            Selected Fortran routines are translated into a quantum IR
+            (e.g., QASM or circuit representations). The transport layer:
+        </p>
+        <ul>
+            <li>serializes input data;</li>
+            <li>submits jobs to a quantum backend;</li>
+            <li>receives measurement results and error codes;</li>
+            <li>monitors timeouts and SLA constraints.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Hybrid Feedback</h2>
+        <p>
+            Quantum results are stored in PostgreSQL as:
+        </p>
+        <ul>
+            <li>raw measurement data;</li>
+            <li>aggregated outputs;</li>
+            <li>metadata on backend, shots, and versions.</li>
+        </ul>
+        <p>
+            The original Fortran program retrieves these results through the
+            FORQ runtime API or direct database queries, allowing the classical
+            program to transparently continue with quantum-accelerated results.
+        </p>
+    </section>
+
+    <section>
+        <h2>Conclusion</h2>
+        <p>
+            FORQ provides a complete pipeline for automatic quantum offloading of
+            Fortran HPC routines. Through Ada analysis, PostgreSQL decision-making,
+            and a standardized transport layer, classical Fortran programs can
+            benefit from hybrid quantum computing without requiring the programmer
+            to understand quantum technology.
+        </p>
+    </section>
+</main>
+<footer>
+<a href="wat_is_forq.html">Zelfde tekst in het nederlands</a>
+</footer>
+</body>
+</html>

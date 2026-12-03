@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Ada/SPARK Validatie binnen het FORQ-Ecosysteem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <article>
+    <header>
+      <h1>Ada/SPARK Validatie binnen het FORQ-Ecosysteem</h1>
+      <p><strong>Auteur:</strong> Noam Kloos</p>
+    </header>
+
+    <section>
+      <h2>Samenvatting</h2>
+      <p>
+        Dit document beschrijft de rol van Ada/SPARK binnen het FORQ-ecosysteem.
+        Ada/SPARK wordt ingezet als formele validatielaag voor zowel klassieke als
+        quantum-gerelateerde computationele structuren. De validatie richt zich op
+        contractaspecten, structurele consistentie, IR-integriteit en de formele
+        eigenschappen die noodzakelijk zijn voor betrouwbare uitvoering binnen FORQ.
+      </p>
+    </section>
+
+    <section>
+      <h2>Inleiding</h2>
+      <p>
+        FORQ is een data-gedreven ecosysteem waarin computationele workflows worden
+        georkestreerd via SQL. Binnen deze architectuur fungeert Ada/SPARK als
+        formele validatiemodule. De validator controleert de correctheid van
+        bronblokken, IR-transformaties en quantum-compatibele structuren voordat deze
+        worden uitgevoerd door klassieke of quantum-backends.
+      </p>
+    </section>
+
+    <section>
+      <h2>Validatiedoelen</h2>
+      <p>De Ada/SPARK-validator heeft de volgende primaire doelen:</p>
+      <ul>
+        <li>het afdwingen van formele contracten op computationele blokken;</li>
+        <li>het verifiëren van structurele consistentie binnen IR-modellen;</li>
+        <li>het detecteren van incompatibiliteit tussen klassieke en quantum-paden;</li>
+        <li>het garanderen van deterministische en veilige uitvoer;</li>
+        <li>het voorkomen van runtime-fouten door statische analyse.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ada 2022 Functionaliteit</h2>
+      <p>De validator maakt gebruik van Ada 2022-functionaliteit om formele correctheid te waarborgen:</p>
+      <ul>
+        <li><strong>contractaspecten</strong>: preconditions, postconditions en invarianten;</li>
+        <li><strong>Global-aspecten</strong>: analyse van state-interactie;</li>
+        <li><strong>Nonblocking</strong>: verificatie van concurrency-veiligheid;</li>
+        <li><strong>parallel blocks</strong>: parallelle validatie van IR-structuren;</li>
+        <li><strong>reduce-expressies</strong>: aggregatiecontroles binnen IR-transformaties.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Validatieproces</h2>
+
+      <h3>Fase 1: Structurele Analyse</h3>
+      <p>
+        De validator controleert de syntactische en structurele integriteit van
+        bronblokken en IR-elementen. Hierbij worden inconsistenties, ontbrekende
+        velden en ongeldige transformaties gedetecteerd.
+      </p>
+
+      <h3>Fase 2: Contractvalidatie</h3>
+      <p>
+        Contractaspecten worden geëvalueerd om te garanderen dat computationele
+        blokken voldoen aan formele eisen. Dit omvat zowel klassieke als
+        quantum-gerelateerde contracten.
+      </p>
+
+      <h3>Fase 3: Compatibiliteitscontrole</h3>
+      <p>
+        De validator controleert of IR-elementen compatibel zijn met de geselecteerde
+        backend. Dit voorkomt fouten tijdens quantum-executie en garandeert dat
+        klassieke paden correct worden uitgevoerd.
+      </p>
+    </section>
+
+    <section>
+      <h2>Integratie binnen FORQ</h2>
+      <p>
+        Ada/SPARK is geïntegreerd als een zelfstandige validatiemodule binnen FORQ.
+        De module opereert onafhankelijk van de uitvoerders en communiceert uitsluitend
+        via SQL-gestuurde opdrachten. Hierdoor blijft de validatie consistent,
+        deterministisch en reproduceerbaar.
+      </p>
+    </section>
+
+    <section>
+      <h2>Conclusie</h2>
+      <p>
+        Ada/SPARK vormt een essentieel onderdeel van het FORQ-ecosysteem. Door het
+        gebruik van formele verificatie, contractaspecten en Ada 2022-functionaliteit
+        biedt de validator een robuuste en betrouwbare basis voor zowel klassieke als
+        quantum-computationele workflows. De module versterkt de integriteit van het
+        ecosysteem en draagt bij aan de duurzaamheid en uitbreidbaarheid van FORQ.
+      </p>
+    </section>
+
+  </article>
+<footer>
+<a href="/old">Over verdwenen software</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>FORQ Roadmap – Ecosysteem 2.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Roadmap voor FORQ Ecosysteem 2.0: SQL-centrische architectuur, QASM-IR, Ada/SPARK-validatie, Fortran-kernels en embedded clients.">
+  <meta name="keywords" content="FORQ, ecosysteem 2.0, roadmap, SQL IR, QASM, Ada/SPARK, Fortran, quantum computing, Generic Industries">
+
+  <style>
+    body {
+      background-color: #FAFAFA;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      color: #222;
+    }
+    header {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      padding: 25px 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    header p {
+      margin: 8px 0 0 0;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+    .content {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px 40px 20px;
+    }
+    .content h2 {
+      font-size: 22px;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+    .content p {
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .content ul, .content ol {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-left: 20px;
+    }
+    .ecosystem-diagram {
+      text-align: center;
+      margin: 30px 0;
+    }
+    .ecosystem-diagram svg {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #DDD;
+      background-color: #FFFFFF;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>FORQ Roadmap – Ecosysteem 2.0</h1>
+    <p>Generic-Industries.com – Home of FORQ</p>
+  </header>
+
+  <div class="content">
+
+    <section class="ecosystem-diagram">
+      <!-- Embedded SVG van het FORQ Ecosysteem 2.0 -->
+      <!-- Vervang deze inline SVG desgewenst door jouw eigen gegenereerde SVG-bestand -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+        <rect x="0" y="0" width="900" height="500" fill="#FFFFFF"/>
+        <!-- SQL Core -->
+        <rect x="380" y="200" width="140" height="80" fill="#1A73E8" rx="8"/>
+        <text x="450" y="245" text-anchor="middle" font-family="Arial" font-size="14" fill="#FFFFFF">SQL Core</text>
+        <text x="450" y="265" text-anchor="middle" font-family="Arial" font-size="11" fill="#E0E0E0">IR + Orchestration</text>
+
+        <!-- Fortran -->
+        <rect x="120" y="80" width="160" height="70" fill="#F9A825" rx="8"/>
+        <text x="200" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#FFFFFF">Fortran Kernels</text>
+        <text x="200" y="135" text-anchor="middle" font-family="Arial" font-size="11" fill="#FFFDE7">HPC Blocks</text>
+        <line x1="280" y1="115" x2="380" y2="220" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Ada/SPARK -->
+        <rect x="620" y="80" width="160" height="70" fill="#00897B" rx="8"/>
+        <text x="700" y="115" text-anchor="middle" font-family="Arial" font-size="13" fill="#FFFFFF">Ada/SPARK Validator</text>
+        <text x="700" y="135" text-anchor="middle" font-family="Arial" font-size="11" fill="#E0F2F1">Contracts & Proofs</text>
+        <line x1="620" y1="115" x2="520" y2="220" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- QASM / Quantum -->
+        <rect x="620" y="320" width="160" height="70" fill="#6A1B9A" rx="8"/>
+        <text x="700" y="355" text-anchor="middle" font-family="Arial" font-size="13" fill="#FFFFFF">QASM / Quantum IR</text>
+        <text x="700" y="375" text-anchor="middle" font-family="Arial" font-size="11" fill="#F3E5F5">Qiskit Backend</text>
+        <line x1="520" y1="260" x2="620" y2="355" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Embedded Clients -->
+        <rect x="120" y="320" width="160" height="70" fill="#455A64" rx="8"/>
+        <text x="200" y="355" text-anchor="middle" font-family="Arial" font-size="13" fill="#FFFFFF">Embedded Clients</text>
+        <text x="200" y="375" text-anchor="middle" font-family="Arial" font-size="11" fill="#CFD8DC">Execution Layer</text>
+        <line x1="380" y1="260" x2="280" y2="355" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+
+        <!-- Arrow marker -->
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#555" />
+          </marker>
+        </defs>
+
+        <!-- Title -->
+        <text x="450" y="40" text-anchor="middle" font-family="Arial" font-size="18" fill="#333">
+          FORQ Ecosysteem 2.0 – Architectuur Overzicht
+        </text>
+      </svg>
+    </section>
+
+    <section>
+      <h2>Roadmap Overzicht</h2>
+      <p>
+        De roadmap voor FORQ Ecosysteem 2.0 richt zich op het consolideren van de
+        SQL‑centrische architectuur, het uitwerken van IR‑modellen, het versterken
+        van Ada/SPARK‑validatie en het uitbreiden van quantum‑integratie via QASM
+        en externe backends zoals Qiskit.
+      </p>
+    </section>
+
+    <section>
+      <h2>Fase 1 – Kernarchitectuur Stabiliseren</h2>
+      <ol>
+        <li>Definitieve SQL‑schema’s voor IR‑opslag en workflow‑state.</li>
+        <li>Formele beschrijving van IR‑structuren voor klassieke en quantum‑paden.</li>
+        <li>Basisintegratie van Fortran‑kernels met SQL‑gestuurde orkestratie.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Fase 2 – Validatie en Consistentie</h2>
+      <ol>
+        <li>Uitbreiding van Ada/SPARK‑validator met contractaspecten voor IR‑modellen.</li>
+        <li>Structurele en semantische checks op SQL‑IR vóór uitvoering.</li>
+        <li>Traceerbare mapping tussen IR‑transformaties en uitvoerbare blokken.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Fase 3 – Quantum Integratie</h2>
+      <ol>
+        <li>Generatie van QASM uit SQL‑IR voor quantum‑geschikte workflows.</li>
+        <li>Integratie met Qiskit als externe quantum‑backend.</li>
+        <li>Terugkoppeling van quantum‑resultaten naar SQL‑state voor volledige workflow‑trace.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Fase 4 – Embedded Execution Layer</h2>
+      <ol>
+        <li>Implementatie van embedded clients die opdrachten uit SQL ophalen.</li>
+        <li>Platformonafhankelijke uitvoering (Windows, Linux, ReactOS, embedded targets).</li>
+        <li>Monitoring en logging via SQL‑gestuurde statusrapportage.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Fase 5 – Ecosysteem 2.0 Consolidatie</h2>
+      <ol>
+        <li>Documentatie van het volledige ecosysteem in LaTeX en HTML.</li>
+        <li>Publicatie van architectuur‑overzichten, IR‑specificaties en validatie‑modellen.</li>
+        <li>Voorbereiding op toekomstige uitbreidingen (nieuwe quantum‑frameworks, extra talen).</li>
+      </ol>
+    </section>
+
+  </div>
+<footer>
+<center><a href="qlean.html">QLEAN - Lean Quantum Computing<a/><br>
+<pre><a href="operations.html">Operations</a>
+<a href="operations_nl.html">proces(NL)</a><pre>
+<br><br></center>
+</footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>FORQ: Een Deterministisch Quantum-Offloading Framework voor Fortran HPC-Systemen</title>
+  <meta name="author" content="Noam Kloos">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      margin: 2cm;
+      max-width: 21cm;
+    }
+    h1, h2, h3 {
+      text-align: left;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.6em;
+      margin-bottom: 0.2em;
+    }
+    .author {
+      text-align: center;
+      margin-bottom: 1.5em;
+    }
+    .abstract-title {
+      font-weight: bold;
+      margin-top: 1em;
+    }
+    .section {
+      margin-top: 1.5em;
+    }
+    ul, ol {
+      margin-left: 1.5em;
+    }
+    code {
+      font-family: "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+
+<h1>FORQ: Een Deterministisch Quantum-Offloading Framework voor Fortran HPC-Systemen</h1>
+
+<div class="author">
+  <p><strong>Auteur:</strong> Noam Kloos<br>
+  <strong>Email:</strong> <a href="mailto:noam@noam.nl">noam@noam.nl</a></p>
+</div>
+
+<p class="abstract-title">Samenvatting</p>
+<p>
+FORQ is een deterministisch quantum-offloading framework ontworpen voor Fortran-programmeurs die de kracht van quantum computing willen benutten zonder kennis van quantumprogrammeertalen zoals QASM of Qizbit. Het systeem introduceert Qlean, een deterministisch filtermechanisme dat quantumfunctionaliteit alleen activeert wanneer dit objectief voordeel oplevert. FORQ integreert klassieke HPC‑workloads met asynchrone quantumuitvoering via SQL‑synchronisatie, waardoor fire‑and‑forget quantumdispatching mogelijk wordt terwijl de deterministische besturingsstroom van Fortran behouden blijft. Dit document presenteert de architectuur, het uitvoeringsmodel en de rationale achter FORQ binnen moderne HPC‑omgevingen.
+</p>
+
+<div class="section">
+  <h2>1. Inleiding</h2>
+  <p>
+    Quantum computing biedt aanzienlijke voordelen voor specifieke klassen van problemen, met name numerieke simulaties,
+    optimalisatie en probabilistische modellering. Fortran blijft dominant in high‑performance computing (HPC), waardoor het
+    een natuurlijke kandidaat is voor quantumversnelling. Quantumprogrammeertalen introduceren echter complexiteit die voor
+    de meeste Fortran‑ontwikkelaars niet nodig is.
+  </p>
+  <p>
+    FORQ vult deze kloof door een deterministische, filtergestuurde quantum‑offloadinglaag te bieden die naadloos integreert
+    met bestaande Fortran‑codebases. Het systeem zorgt ervoor dat quantumresources alleen worden gebruikt wanneer dit
+    daadwerkelijk voordeel oplevert, terwijl klassieke workloads binnen de Fortran‑omgeving blijven.
+  </p>
+</div>
+
+<div class="section">
+  <h2>2. Systeemoverzicht</h2>
+  <p>FORQ bestaat uit vier primaire subsystemen:</p>
+  <ol>
+    <li><strong>FORQ Core:</strong> Beheert fire‑and‑forget quantumdispatching, asynchrone rendezvous‑afhandeling en SQL‑gebaseerde resultaatsynchronisatie.</li>
+    <li><strong>Qlean Filter Engine:</strong> Bepaalt of een Fortran‑workload geschikt is voor quantumversnelling via deterministische profilering en SQL‑gestuurde codeanalyse.</li>
+    <li><strong>Quantum Execution Layer:</strong> Genereert QASM‑elementen, compileert deze via Qizbit en stuurt ze naar quantumbackends in batch‑ of realtime‑modus.</li>
+    <li><strong>Fortran Integration Layer:</strong> Biedt API’s voor quantumtaken, resultaatopvraging en module‑triggering op basis van SQL‑events.</li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>3. Deterministisch Filteren met Qlean</h2>
+  <p>Qlean beslist of quantumuitvoering geschikt is. Het voert:</p>
+  <ul>
+    <li>Profilering van Fortran‑modules uit via SQL‑tabellen.</li>
+    <li>Vergelijking van klassieke en quantumgeschiktheidsprofielen.</li>
+    <li>Deterministische selectie van quantum‑ of klassieke uitvoering.</li>
+    <li>Generatie van QASM‑elementen wanneer quantumuitvoering wordt gekozen.</li>
+  </ul>
+  <p>
+    Qlean gebruikt nooit heuristiek of probabilistische besluitvorming. De logica is volledig deterministisch en daardoor
+    reproduceerbaar binnen HPC‑omgevingen.
+  </p>
+</div>
+
+<div class="section">
+  <h2>4. Asynchrone Quantumuitvoering</h2>
+  <p>Quantumoperaties hebben vaak latency of werken in batchmodus. FORQ gebruikt daarom een asynchroon uitvoeringsmodel:</p>
+  <ol>
+    <li>Fortran stuurt een quantumtaak naar FORQ.</li>
+    <li>FORQ geeft onmiddellijk de controle terug aan het Fortran‑programma.</li>
+    <li>Het quantumbackend verwerkt de taak asynchroon.</li>
+    <li>Resultaten worden in SQL‑tabellen geschreven.</li>
+    <li>SQL‑triggers informeren FORQ dat resultaten beschikbaar zijn.</li>
+    <li>Vervolgmodules in Fortran halen de resultaten op en gaan verder.</li>
+  </ol>
+  <p>
+    Dit model elimineert rendezvous‑wachten en zorgt ervoor dat Fortran‑programma’s responsief en deterministisch blijven.
+  </p>
+</div>
+
+<div class="section">
+  <h2>5. Fire‑and‑Forget Uitvoeringsmodel</h2>
+  <p>
+    Het fire‑and‑forget model stelt Fortran‑programma’s in staat door te gaan zonder te blokkeren op quantumresultaten.
+    Dit is essentieel voor HPC‑workloads waar parallelisme en doorvoer cruciaal zijn.
+  </p>
+  <p>FORQ garandeert:</p>
+  <ul>
+    <li>Geen blokkerende aanroepen.</li>
+    <li>Deterministische toestandovergangen.</li>
+    <li>Event‑gedreven resultaatopvraging.</li>
+    <li>Volledige compatibiliteit met batch‑mode quantumhardware.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>6. SQL‑Synchronisatielaag</h2>
+  <p>SQL vormt de ruggengraat van de synchronisatie tussen klassieke en quantumuitvoering. Het biedt:</p>
+  <ul>
+    <li>Statusregistratie van quantumtaken.</li>
+    <li>Opslag van quantumresultaten.</li>
+    <li>Profilingdata voor Qlean.</li>
+    <li>Triggermechanismen voor vervolgmodules in Fortran.</li>
+  </ul>
+  <p>
+    Dit ontwerp maakt FORQ backend‑agnostisch en schaalbaar binnen gedistribueerde HPC‑omgevingen.
+  </p>
+</div>
+
+<div class="section">
+  <h2>7. Conclusie</h2>
+  <p>
+    FORQ biedt een deterministische, praktische en schaalbare aanpak voor het integreren van quantum computing in
+    Fortran‑gebaseerde HPC‑systemen. Door quantumcomplexiteit te abstraheren en Qlean als deterministisch filter te
+    introduceren, stelt FORQ Fortran‑ontwikkelaars in staat te profiteren van quantumversnelling zonder specialistische
+    kennis van quantumprogrammeertalen.
+  </p>
+  <p>
+    Het fire‑and‑forget model en SQL‑gebaseerde synchronisatie zorgen voor een naadloze integratie van quantumoperaties
+    binnen klassieke workflows, waardoor FORQ een robuuste basis vormt voor toekomstige HPC‑quantum hybride‑architecturen.
+  </p>
+</div>
+
+</body>
+</html>
